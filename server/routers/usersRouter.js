@@ -29,7 +29,7 @@ router.post('/users', async (req, res) => {
     }
 
     try {
-        const result = await db.prepare(`INSERT INTO users (email, user_password) VALUES (?, ?)`).get(email, password);
+        const result = db.prepare(`INSERT INTO users (email, user_password) VALUES (?, ?)`).run(email, password);
 
         console.log(result);
 
