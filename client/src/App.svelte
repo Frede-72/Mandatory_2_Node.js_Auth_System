@@ -7,11 +7,6 @@
     let passwordSignUp = "";
     // let passwordSignUpConfirm = "";
 
-    async function getAllUsers() {
-        const result = await fetchGet("/api/users");
-        console.log(result);
-    }
-
     async function signUp() {
         console.log({
             "email": emailSignUp,

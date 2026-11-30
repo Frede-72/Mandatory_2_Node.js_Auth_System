@@ -9,14 +9,6 @@ const router = Router();
 // 2. all (returns an array, all rows that match)
 // 3. iterate (returns an iterator that we can call .next() on)
 
-
-
-router.get('/api/users', async (req, res) => {
-    const result = db.prepare('SELECT * FROM users;').all();
-
-    res.send({ data: result });
-});
-
 router.post('/api/users', async (req, res) => {
     const { email, password } = req.body || {};
     console.log(req.body.email);
