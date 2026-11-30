@@ -4,6 +4,12 @@ const app = express();
 
 app.use(express.json());
 
+import cors from 'cors';
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
+
 import usersRouter from "./routers/usersRouter.js";
 
 app.use(usersRouter);

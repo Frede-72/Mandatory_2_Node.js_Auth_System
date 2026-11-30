@@ -11,14 +11,15 @@ const router = Router();
 
 
 
-router.get('/users', async (req, res) => {
+router.get('/api/users', async (req, res) => {
     const result = db.prepare('SELECT * FROM users;').all();
 
     res.send({ data: result });
 });
 
-router.post('/users', async (req, res) => {
+router.post('/api/users', async (req, res) => {
     const { email, password } = req.body || {};
+    console.log(req.body.email);
 
     if (!email || !password) {
         return res.status(400).send({ errorMessage: "The key `email` and `password` must be defined in the body" });
