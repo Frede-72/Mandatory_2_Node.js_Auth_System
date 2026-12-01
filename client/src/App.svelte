@@ -8,10 +8,6 @@
     // let passwordSignUpConfirm = "";
 
     async function logIn() {
-        console.log({
-            "email": emailLogIn,
-            "password": passwordSignUp 
-        });
         let user = {
             "email": emailLogIn,
             "password": passwordLogIn 
@@ -21,10 +17,6 @@
     }
 
     async function signUp() {
-        console.log({
-            "email": emailSignUp,
-            "password": passwordSignUp 
-        });
         let user = {
             "email": emailSignUp,
             "password": passwordSignUp 
