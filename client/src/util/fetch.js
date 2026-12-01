@@ -8,7 +8,6 @@ export async function fetchGet(endpoint) {
 }
 
 export async function fetchPost(endpoint, body) {
-    console.log(body);
     const response = await fetch(BASE_URL + endpoint, {
         method: "POST",
         credentials: "include",
