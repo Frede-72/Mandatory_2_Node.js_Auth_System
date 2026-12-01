@@ -54,6 +54,8 @@ router.post('/log-in', async (req, res) => {
         if(hashedPassword){
             console.log(":)");
             res.send({ data: `logged into ${email}` });
+        } else {
+            return res.status(400).send({ errorMessage: "Wrong password" });
         }
 
     } catch (error) {
