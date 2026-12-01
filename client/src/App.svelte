@@ -24,8 +24,15 @@
         const result = await fetchPost("/sign-up", user);
         console.log(result);
     }
-</script>
 
+    async function logOut() {
+        const result = await fetchPost("/log-out",);
+        console.log(result);
+    }
+</script>
+<nav> 
+    <button onclick={logOut}>Log Out</button>
+</nav>
 <h1>Log in / Sign up (not final)</h1>
 <div id="login-box">
     <h3>Log in</h3>

@@ -12,6 +12,9 @@ import { signUp, logIn } from '../util/passwordUtil';
 // 3. iterate (returns an iterator that we can call .next() on)
 
 router.post('/sign-up', async (req, res) => {
+    if(req.session.user) {
+        return res.status(400).send({ errorMessage: "Already logged in" });
+    }
     const { email, password } = req.body || {};
     console.log(req.body.email);
 
@@ -29,7 +32,7 @@ router.post('/sign-up', async (req, res) => {
         const result = db.prepare(`INSERT INTO users (email, user_password) VALUES (?, ?)`).run(email, hashedPassword);
 
         console.log(result);
-
+        req.session.user = email;
         res.send({ data: result });
     } catch (error) {
         console.log(error);
@@ -39,6 +42,9 @@ router.post('/sign-up', async (req, res) => {
 });
 
 router.post('/log-in', async (req, res) => {
+    if(req.session.user) {
+        return res.status(400).send({ errorMessage: "Already logged in" });
+    }
     const { email, password } = req.body || {};
 
     if (!email || !password) {
@@ -53,6 +59,7 @@ router.post('/log-in', async (req, res) => {
         const hashedPassword = await logIn(password, db.prepare(`SELECT user_password FROM users WHERE email = '${email}';`).get().user_password);
         if(hashedPassword){
             console.log(":)");
+            req.session.user = email;
             res.send({ data: `logged into ${email}` });
         } else {
             return res.status(400).send({ errorMessage: "Wrong password" });
@@ -66,6 +73,11 @@ router.post('/log-in', async (req, res) => {
 
 });
 
+router.post('/log-out', (req, res) => {
+    req.session.destroy(() => {
+        res.send({ data: "Logged out"});
+    })
+});
 
 
 export default router;
