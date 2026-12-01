@@ -7,6 +7,19 @@
     let passwordSignUp = "";
     // let passwordSignUpConfirm = "";
 
+    async function logIn() {
+        console.log({
+            "email": emailLogIn,
+            "password": passwordSignUp 
+        });
+        let user = {
+            "email": emailLogIn,
+            "password": passwordLogIn 
+        }
+        const result = await fetchPost("/log-in", user);
+        console.log(result);
+    }
+
     async function signUp() {
         console.log({
             "email": emailSignUp,
@@ -16,7 +29,7 @@
             "email": emailSignUp,
             "password": passwordSignUp 
         }
-        const result = await fetchPost("/api/users", user);
+        const result = await fetchPost("/sign-up", user);
         console.log(result);
     }
 </script>
@@ -28,7 +41,7 @@
     <input type="text" id="email-login" name="email-login" bind:value={emailLogIn}>
     <label for="password-login">Password</label>
     <input type="password" id="password-login" name="password-login" bind:value={passwordLogIn}>
-    <button>Log in</button>
+    <button onclick={logIn}>Log in</button>
 </div>
 <div id="signup-box">
     <h3>Sign up</h3>
