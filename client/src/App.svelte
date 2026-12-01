@@ -1,5 +1,6 @@
 <script>
     import { fetchGet, fetchPost } from "./util/fetch.js";
+    import { user } from "./stores/usersStores.js";
     let emailLogIn = "";
     let passwordLogIn = "";
 
@@ -8,30 +9,45 @@
     // let passwordSignUpConfirm = "";
 
     async function logIn() {
-        let user = {
+        let userLogIn = {
             "email": emailLogIn,
             "password": passwordLogIn 
         }
-        const result = await fetchPost("/log-in", user);
+        const result = await fetchPost("/log-in", userLogIn);
         console.log(result);
+        if(result.user){
+            $user = result.user;
+            console.log($user);
+        }
     }
 
     async function signUp() {
-        let user = {
+        let userSignUp = {
             "email": emailSignUp,
             "password": passwordSignUp 
         }
-        const result = await fetchPost("/sign-up", user);
+        const result = await fetchPost("/sign-up", userSignUp);
         console.log(result);
+        if(result.user){
+           $user = result.user;
+        }
     }
 
     async function logOut() {
         const result = await fetchPost("/log-out",);
-        console.log(result);
+        $user = null;
+        console.log(result, $user);
+    }
+
+    async function getUser() {
+        const currentUser = await fetchGet("/user");
+        console.log(currentUser.data, $user);
+        return currentUser.data;
     }
 </script>
 <nav> 
     <button onclick={logOut}>Log Out</button>
+    <button onclick={getUser}>user</button>
 </nav>
 <h1>Log in / Sign up (not final)</h1>
 <div id="login-box">

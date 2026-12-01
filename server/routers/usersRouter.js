@@ -6,11 +6,6 @@ const router = Router();
 import { signUp, logIn } from '../util/passwordUtil';
 
 
-// prepare gives us:
-// 1. get (returns an object, the row)
-// 2. all (returns an array, all rows that match)
-// 3. iterate (returns an iterator that we can call .next() on)
-
 router.post('/sign-up', async (req, res) => {
     if(req.session.user) {
         return res.status(400).send({ errorMessage: "Already logged in" });
@@ -33,7 +28,7 @@ router.post('/sign-up', async (req, res) => {
 
         console.log(result);
         req.session.user = email;
-        res.send({ data: [result, `Logged into ${email}`] });
+        res.send({ data: result, user: email});
     } catch (error) {
         console.log(error);
 
@@ -58,9 +53,8 @@ router.post('/log-in', async (req, res) => {
     try {
         const hashedPassword = await logIn(password, db.prepare(`SELECT user_password FROM users WHERE email = '${email}';`).get().user_password);
         if(hashedPassword){
-            console.log(":)");
             req.session.user = email;
-            res.send({ data: `logged into ${email}` });
+            res.send({ data: `logged into ${email}`, user: email });
         } else {
             return res.status(400).send({ errorMessage: "Wrong password" });
         }
@@ -74,9 +68,17 @@ router.post('/log-in', async (req, res) => {
 });
 
 router.post('/log-out', (req, res) => {
-    req.session.destroy(() => {
-        res.send({ data: "Logged out"});
-    })
+    if(req.session.user) {
+        req.session.destroy(() => {
+            return res.send({ data: "Logged out"});
+        })
+    } else {
+        res.send({ data: "Not logged in"});
+    }
+});
+
+router.get('/user', (req, res) => {
+    res.send({ data: req.session.user});
 });
 
 
