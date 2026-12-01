@@ -33,7 +33,7 @@ router.post('/sign-up', async (req, res) => {
 
         console.log(result);
         req.session.user = email;
-        res.send({ data: result });
+        res.send({ data: [result, `Logged into ${email}`] });
     } catch (error) {
         console.log(error);
 
