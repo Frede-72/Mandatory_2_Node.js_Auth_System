@@ -3,6 +3,12 @@
     import { user } from "../stores/usersStores.js";
     import { onMount } from "svelte";
     import { navigate } from "svelte-routing";
+    import toast, {Toaster} from 'svelte-french-toast'
+
+	function sayHelloToUser() {
+		toast.success(`Hello, ${$user}`)
+	}
+
 
     async function logOut() {
         const result = await fetchPost("/log-out",);
@@ -32,4 +38,5 @@
 <h1>You are logged in</h1>
 
 <button onclick={logOut}>Log Out</button>
-<button onclick={getUser}>user</button>
+<Toaster />
+<button type="button" onclick={sayHelloToUser}>Hello</button>
