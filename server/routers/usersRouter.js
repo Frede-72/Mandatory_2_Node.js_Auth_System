@@ -11,7 +11,6 @@ router.post('/sign-up', async (req, res) => {
         return res.status(400).send({ errorMessage: "Already logged in" });
     }
     const { email, password } = req.body || {};
-    console.log(req.body.email);
 
     if (!email || !password) {
         return res.status(400).send({ errorMessage: "The key `email` and `password` must be defined in the body" });
@@ -25,8 +24,6 @@ router.post('/sign-up', async (req, res) => {
         const hashedPassword = await signUp(password);
         console.log(hashedPassword);
         const result = db.prepare(`INSERT INTO users (email, user_password) VALUES (?, ?)`).run(email, hashedPassword);
-
-        console.log(result);
         req.session.user = email;
         res.send({ data: result, user: email});
     } catch (error) {
