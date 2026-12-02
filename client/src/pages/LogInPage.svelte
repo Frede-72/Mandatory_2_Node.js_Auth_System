@@ -9,16 +9,16 @@
     let passwordLogIn = "";
 
     async function logIn() {
-    let userLogIn = {
-        "email": emailLogIn,
-        "password": passwordLogIn 
-    }
-    const result = await fetchPost("/log-in", userLogIn);
-    console.log(result);
-    if(result.user){
+        let userLogIn = {
+            "email": emailLogIn,
+            "password": passwordLogIn 
+        }
+        const result = await fetchPost("/log-in", userLogIn);
+        console.log(result);
+        if(result.user){
             $user = result.user;
         }
-    console.log(result)
+        console.log(result)
     }
 
     async function getUser() {
