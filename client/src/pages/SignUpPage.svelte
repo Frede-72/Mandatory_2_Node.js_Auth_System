@@ -18,6 +18,7 @@
         if(result.user){
            $user = result.user;
         }
+        console.log(result)
     }
 
     async function getUser() {

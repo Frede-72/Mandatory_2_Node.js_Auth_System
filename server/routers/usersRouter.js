@@ -4,6 +4,7 @@ import { Router } from 'express';
 const router = Router();
 
 import { signUp, logIn } from '../util/passwordUtil.js';
+import { sendMail } from '../util/nodeMailer.js';
 
 
 router.post('/sign-up', async (req, res) => {
@@ -16,6 +17,10 @@ router.post('/sign-up', async (req, res) => {
         return res.status(400).send({ errorMessage: "The key `email` and `password` must be defined in the body" });
     }
 
+    if(!email.includes('@') || email.endsWith('@')){
+        return res.status(400).send({ errorMessage: "Not a valid email" });
+    }
+
     if(db.prepare(`SELECT email FROM users WHERE email = '${email}';`).get()) {
         return res.status(400).send({ errorMessage: "A user with this email already exists" });
     }
@@ -25,6 +30,7 @@ router.post('/sign-up', async (req, res) => {
         console.log(hashedPassword);
         const result = db.prepare(`INSERT INTO users (email, user_password) VALUES (?, ?)`).run(email, hashedPassword);
         req.session.user = email;
+        await sendMail(email);
         res.send({ data: result, user: email});
     } catch (error) {
         console.log(error);
