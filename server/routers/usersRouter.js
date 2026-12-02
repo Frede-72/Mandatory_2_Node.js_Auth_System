@@ -3,7 +3,7 @@ import { Router } from 'express';
 
 const router = Router();
 
-import { signUp, logIn } from '../util/passwordUtil';
+import { signUp, logIn } from '../util/passwordUtil.js';
 
 
 router.post('/sign-up', async (req, res) => {
